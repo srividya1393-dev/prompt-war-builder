@@ -1158,8 +1158,6 @@ select[aria-invalid="true"] {
 .affected-count { font-size: 1.2rem; color: #fecaca; }
 .medical-alert-card { margin: 10px 0; padding: 12px; border: 1px solid #fb7185; border-radius: 10px; box-shadow: 0 0 14px rgba(248, 113, 113, .32); animation: alert-slide-in .28s ease-out; }
 .medical-alert-card h3, .medical-alert-card p { margin: 3px 0 8px; }
-.assignment-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-.assignment-actions .btn { width: auto; }
 .critical-alert-banner { margin: 10px 0; padding: 12px; background: #991b1b; border: 2px solid #fecaca; color: #fff; font-weight: 800; animation: emergency-pulse 1.1s ease-in-out infinite; }
 .critical-alert-banner::before { content: "🔔 "; display: inline-block; animation: bell-shake .6s ease-in-out infinite; }
 @keyframes alert-slide-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }

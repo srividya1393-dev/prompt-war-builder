@@ -39,7 +39,7 @@ relief-swarm/
 |---|---|---|
 | Communities lack rapid triage during major incidents | Emergency Mode and Priority Queue | CRITICAL requests are ranked first; village assessments estimate exposed and vulnerable people, supplies, and priority. |
 | Medical responders need reliable incident notification | Medical Alerts | Nearest simulated team, alert lifecycle, SSE, and mock SMS log. |
-| Relief vehicles can be allocated inconsistently | Vehicle Assignment | Distance and capacity ranked suggestions, validated manual assignment, and FleetAgent auto-assignment. |
+| Relief vehicles can be allocated inconsistently | Vehicle Assignment API | Distance and capacity ranked suggestions, validated manual assignment, and FleetAgent auto-assignment are available through the API. |
 
 Village, population, and medical team records are **SIMULATED DATA** for demonstration and testing. They are not verified operational resources.
 
