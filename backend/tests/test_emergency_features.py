@@ -219,3 +219,12 @@ def test_village_assessment_rejects_negative_counts(client):
 def test_simulation_rejects_injuries_above_affected_people(client):
     response = client.post("/api/simulate-disaster", json={"village":"vil-assam-majuli", "people_affected":2, "injured_count":3})
     assert response.status_code == 422
+
+
+def test_root_and_frontend_assets_serve_from_split_layout(client):
+    dashboard = client.get("/")
+    assert dashboard.status_code == 200
+    assert "Disaster Relief Swarm" in dashboard.text
+    assert client.get("/static/styles.css").status_code == 200
+    assert client.get("/static/js/app.js").status_code == 200
+    assert client.get("/health").status_code == 200

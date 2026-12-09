@@ -8,9 +8,10 @@ from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Optional
 
-from fastapi import Body, FastAPI, HTTPException, Path, Query, Request, status
+from fastapi import Body, FastAPI, HTTPException, Path as APIPath, Query, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
@@ -24,7 +25,7 @@ from app.agents.route_agent import RouteAgent
 from app.agents.weather_agent import WeatherAgent
 from app.agents.village_assessment_agent import VillageAssessmentAgent
 from app.agents.medical_agent import MedicalAgent
-from app.config import BASE_DIR, FRONTEND_DIR, Settings, get_settings
+from app.config import BASE_DIR, Settings, get_settings
 from app.database import DatabaseRepository, create_repository
 from app.message_bus import MessageBus
 from app.models import AlertStatus, AlertStatusInput, AssignmentInput, INDIA_REGIONS, EmergencyLevel, HazardType, OrderStatus, ReliefRequestInput, SimulateDisasterInput, VehicleStatus
@@ -35,6 +36,9 @@ logging.basicConfig(
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
 )
 logger = logging.getLogger(__name__)
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+FRONTEND_DIR = PROJECT_ROOT / "frontend"
 
 
 @dataclass
@@ -329,7 +333,7 @@ def create_app(container: Optional[SwarmContainer] = None) -> FastAPI:
         return await assign_order_vehicle(c, payload.order_id, payload.vehicle_id, payload.auto_assign)
 
     @app.delete("/api/assignments/{order_id}")
-    async def delete_assignment(request: Request, order_id: str = Path(min_length=3, max_length=64)):
+    async def delete_assignment(request: Request, order_id: str = APIPath(min_length=3, max_length=64)):
         c = get_container(request)
         order = await c.repo.get_order(order_id)
         if order is None:
@@ -362,7 +366,7 @@ def create_app(container: Optional[SwarmContainer] = None) -> FastAPI:
         return {"villages": [v.model_dump() for v in c.village_agent.list_villages()], "simulated_data": True}
 
     @app.get("/api/villages/{village_id}/assessment")
-    async def village_assessment(request: Request, village_id: str = Path(min_length=2, max_length=64),
+    async def village_assessment(request: Request, village_id: str = APIPath(min_length=2, max_length=64),
                                  situation: str = Query(default="flood", min_length=3, max_length=20),
                                  emergency_level: EmergencyLevel = EmergencyLevel.NORMAL,
                                  people_affected: int | None = Query(default=None, ge=0, le=1000000),
@@ -415,7 +419,7 @@ def create_app(container: Optional[SwarmContainer] = None) -> FastAPI:
         return {"medical_teams": [team.model_dump() for team in c.medical_agent.teams], "simulated_data": True}
 
     @app.post("/api/alerts/{alert_id}/acknowledge")
-    async def acknowledge_alert(request: Request, alert_id: str = Path(min_length=3, max_length=64)):
+    async def acknowledge_alert(request: Request, alert_id: str = APIPath(min_length=3, max_length=64)):
         c = get_container(request)
         try:
             alert = await c.medical_agent.transition(alert_id, AlertStatus.ACKNOWLEDGED)
@@ -426,7 +430,7 @@ def create_app(container: Optional[SwarmContainer] = None) -> FastAPI:
             raise HTTPException(status_code=409, detail=str(exc)) from exc
 
     @app.post("/api/alerts/{alert_id}/status")
-    async def update_alert_status(request: Request, alert_id: str = Path(min_length=3, max_length=64), payload: AlertStatusInput = Body()):
+    async def update_alert_status(request: Request, alert_id: str = APIPath(min_length=3, max_length=64), payload: AlertStatusInput = Body()):
         c = get_container(request)
         try:
             alert = await c.medical_agent.transition(alert_id, payload.status)
