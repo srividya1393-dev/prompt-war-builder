@@ -1,4 +1,4 @@
-# Production Dockerfile for Google Cloud Run
+# Production container for Cloud Run. Keeps the requested repository layout intact.
 FROM python:3.11-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -8,19 +8,18 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# Create non-root user for security
 RUN groupadd --system appuser && useradd --system --gid appuser appuser
 
-COPY requirements.txt .
-RUN pip install --upgrade pip && pip install -r requirements.txt
+COPY backend/requirements.txt ./backend/requirements.txt
+RUN pip install --upgrade pip && pip install -r ./backend/requirements.txt
 
-COPY app/ ./app/
-COPY data/ ./data/
-COPY static/ ./static/
+COPY backend/app/ ./backend/app/
+COPY backend/data/ ./backend/data/
+COPY frontend/ ./frontend/
 
 RUN chown -R appuser:appuser /app
 USER appuser
 
 EXPOSE 8080
 
-CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8080}"]
+CMD ["sh", "-c", "uvicorn app.main:app --app-dir /app/backend --host 0.0.0.0 --port ${PORT:-8080}"]

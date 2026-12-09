@@ -24,7 +24,7 @@ from app.agents.route_agent import RouteAgent
 from app.agents.weather_agent import WeatherAgent
 from app.agents.village_assessment_agent import VillageAssessmentAgent
 from app.agents.medical_agent import MedicalAgent
-from app.config import BASE_DIR, Settings, get_settings
+from app.config import BASE_DIR, FRONTEND_DIR, Settings, get_settings
 from app.database import DatabaseRepository, create_repository
 from app.message_bus import MessageBus
 from app.models import AlertStatus, AlertStatusInput, AssignmentInput, INDIA_REGIONS, EmergencyLevel, HazardType, OrderStatus, ReliefRequestInput, SimulateDisasterInput, VehicleStatus
@@ -198,7 +198,7 @@ def create_app(container: Optional[SwarmContainer] = None) -> FastAPI:
         allow_headers=["Content-Type"],
     )
 
-    static_dir = BASE_DIR / "static"
+    static_dir = FRONTEND_DIR
     if static_dir.exists():
         app.mount("/static", StaticFiles(directory=str(static_dir)), name="static")
 
@@ -527,4 +527,4 @@ if __name__ == "__main__":
     import uvicorn
 
     cfg = get_settings()
-    uvicorn.run("app.main:app", host="0.0.0.0", port=cfg.port, reload=False)
+    uvicorn.run("app.main:app", app_dir=str(BASE_DIR), host="0.0.0.0", port=cfg.port, reload=False)
