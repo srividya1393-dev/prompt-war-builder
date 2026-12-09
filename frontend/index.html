@@ -321,6 +321,28 @@
       </div>
     </section>
 
+    <section class="panel glass-panel col-full" aria-labelledby="vehicle-assignment-heading">
+      <div class="panel-header">
+        <h2 id="vehicle-assignment-heading">Vehicle Assignment</h2>
+        <button id="refresh-assignments-btn" type="button" class="btn btn-secondary btn-sm">Refresh assignments</button>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <caption>All vehicles with simulated live assignment state.</caption>
+          <thead><tr><th scope="col">ID</th><th scope="col">Type</th><th scope="col">Region / State</th><th scope="col">Status</th><th scope="col">Capacity</th><th scope="col">Current order</th></tr></thead>
+          <tbody id="assignment-vehicles-body"></tbody>
+        </table>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <caption>Orders that can still be assigned or changed before transit.</caption>
+          <thead><tr><th scope="col">Order</th><th scope="col">Destination</th><th scope="col">Suggested vehicle</th><th scope="col">Actions</th></tr></thead>
+          <tbody id="assignment-orders-body"><tr><td class="empty-cell" colspan="4">No orders available for assignment.</td></tr></tbody>
+        </table>
+      </div>
+      <div id="assignment-status" class="form-status" role="status" aria-live="polite"></div>
+    </section>
+
     <!-- ACCESSIBLE TEXT ALTERNATIVE TO THE MAP -->
     <section class="panel glass-panel stagger-card col-full" style="--stagger: 6;" aria-labelledby="accessible-map-heading">
       <div class="panel-header">

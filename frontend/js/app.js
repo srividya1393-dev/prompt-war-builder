@@ -1291,6 +1291,110 @@
     await scanWeather();
     refreshEmergencyState();
     refreshAlerts();
+    refreshAssignments();
+  }
+
+  async function refreshAssignments() {
+    const res = await fetch("/api/assignments");
+    if (!res.ok) return;
+    const data = await res.json();
+    const vehiclesBody = document.getElementById("assignment-vehicles-body");
+    clearNode(vehiclesBody);
+    (data.vehicles || []).forEach((vehicle) => {
+      const row = el("tr");
+      row.append(
+        el("td", "mono", vehicle.id),
+        el("td", "", `${VEHICLE_ICONS[vehicle.type] || "🚐"} ${vehicle.type}`),
+        el("td", "", `${vehicle.region} / ${vehicle.state || "—"}`),
+        el("td", "", `${vehicle.display_status} (${vehicle.status})`),
+        el("td", "mono", vehicle.capacity),
+        el("td", "mono", vehicle.assigned_order_id || "—")
+      );
+      vehiclesBody.appendChild(row);
+    });
+
+    const ordersBody = document.getElementById("assignment-orders-body");
+    clearNode(ordersBody);
+    const orders = data.pending_orders || [];
+    if (!orders.length) {
+      const row = el("tr");
+      const cell = el("td", "empty-cell", "No orders available for assignment.");
+      cell.colSpan = 4;
+      row.appendChild(cell);
+      ordersBody.appendChild(row);
+      return;
+    }
+
+    orders.forEach((order) => {
+      const row = el("tr");
+      const select = document.createElement("select");
+      select.setAttribute("aria-label", `Suggested vehicles for order ${order.id}`);
+      const placeholder = el("option", "", "Select suggested vehicle…");
+      placeholder.value = "";
+      select.appendChild(placeholder);
+      (data.suggestions[order.id] || []).forEach((candidate) => {
+        const option = el("option", "", `${candidate.vehicle.name} · ${candidate.distance_km} km · cap ${candidate.vehicle.capacity}`);
+        option.value = candidate.vehicle.id;
+        select.appendChild(option);
+      });
+
+      const assign = el("button", "btn btn-primary btn-sm", "Assign");
+      assign.type = "button";
+      assign.addEventListener("click", () => submitAssignment({ order_id: order.id, vehicle_id: select.value }));
+      const autoAssign = el("button", "btn btn-secondary btn-sm", "Auto-assign");
+      autoAssign.type = "button";
+      autoAssign.addEventListener("click", () => submitAssignment({ order_id: order.id, auto_assign: true }));
+      const unassign = el("button", "btn btn-secondary btn-sm", "Unassign / Reassign");
+      unassign.type = "button";
+      unassign.addEventListener("click", () => unassignVehicle(order.id));
+      const actions = el("div", "assignment-actions");
+      actions.append(assign, autoAssign, unassign);
+      const selectCell = el("td");
+      selectCell.appendChild(select);
+      const actionCell = el("td");
+      actionCell.appendChild(actions);
+      row.append(
+        el("td", "mono", order.id),
+        el("td", "", `${order.village || order.camp_name}, ${order.camp_state}`),
+        selectCell,
+        actionCell
+      );
+      ordersBody.appendChild(row);
+    });
+  }
+
+  async function submitAssignment(payload) {
+    const status = document.getElementById("assignment-status");
+    try {
+      const response = await fetch("/api/assignments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.detail || "Assignment failed.");
+      status.className = "form-status is-ok";
+      status.textContent = `${data.vehicle.name} assigned to ${data.order.id}.`;
+      await refreshAssignments();
+    } catch (error) {
+      status.className = "form-status is-err";
+      status.textContent = error.message;
+    }
+  }
+
+  async function unassignVehicle(orderId) {
+    const status = document.getElementById("assignment-status");
+    try {
+      const response = await fetch(`/api/assignments/${encodeURIComponent(orderId)}`, { method: "DELETE" });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.detail || "Could not unassign vehicle.");
+      status.className = "form-status is-ok";
+      status.textContent = `Vehicle unassigned from ${orderId}.`;
+      await refreshAssignments();
+    } catch (error) {
+      status.className = "form-status is-err";
+      status.textContent = error.message;
+    }
   }
 
   function renderAlerts() {
@@ -1459,6 +1563,7 @@
       state.orders.set(order.id, order);
       renderOrdersTable();
       refreshKpis();
+      refreshAssignments();
     });
 
     evtSource.addEventListener("weather_update", (ev) => {
@@ -1637,6 +1742,7 @@
     document.getElementById("simulate-disaster-btn").addEventListener("click", handleSimulateDisaster);
     document.getElementById("emergency-activate-btn").addEventListener("click", () => setEmergencyMode(true));
     document.getElementById("emergency-deactivate-btn").addEventListener("click", () => setEmergencyMode(false));
+    document.getElementById("refresh-assignments-btn").addEventListener("click", refreshAssignments);
     document.getElementById("sound-toggle").addEventListener("click", (event) => {
       state.soundEnabled = !state.soundEnabled;
       event.currentTarget.setAttribute("aria-pressed", String(state.soundEnabled));

@@ -225,7 +225,7 @@ def test_root_and_frontend_assets_serve_from_split_layout(client):
     dashboard = client.get("/")
     assert dashboard.status_code == 200
     assert "Disaster Relief Swarm" in dashboard.text
-    assert "Vehicle Assignment" not in dashboard.text
+    assert "Vehicle Assignment" in dashboard.text
     assert client.get("/static/styles.css").status_code == 200
     assert client.get("/static/js/app.js").status_code == 200
     assert client.get("/health").status_code == 200
