@@ -1,0 +1,152 @@
+[
+  {
+    "id": "wh-delhi",
+    "name": "Delhi National Capital Depot",
+    "state": "Delhi",
+    "region": "North",
+    "lat": 28.6139,
+    "lon": 77.2090,
+    "capacity": 32000,
+    "stock": { "food": 6800, "water": 9500, "medicine": 3200, "blankets": 4500 }
+  },
+  {
+    "id": "wh-chandigarh",
+    "name": "Chandigarh Northern Logistics Hub",
+    "state": "Chandigarh",
+    "region": "North",
+    "lat": 30.7333,
+    "lon": 76.7794,
+    "capacity": 22000,
+    "stock": { "food": 4600, "water": 6400, "medicine": 2100, "blankets": 3800 }
+  },
+  {
+    "id": "wh-lucknow",
+    "name": "Lucknow Ganga Supply Base",
+    "state": "Uttar Pradesh",
+    "region": "North",
+    "lat": 26.8467,
+    "lon": 80.9462,
+    "capacity": 24000,
+    "stock": { "food": 5200, "water": 7200, "medicine": 2300, "blankets": 3100 }
+  },
+  {
+    "id": "wh-dehradun",
+    "name": "Dehradun Himalayan Staging Depot",
+    "state": "Uttarakhand",
+    "region": "North",
+    "lat": 30.3165,
+    "lon": 78.0322,
+    "capacity": 18000,
+    "stock": { "food": 3600, "water": 4800, "medicine": 1900, "blankets": 3400 }
+  },
+  {
+    "id": "wh-mumbai",
+    "name": "Mumbai Konkan Relief Hub",
+    "state": "Maharashtra",
+    "region": "West",
+    "lat": 19.0760,
+    "lon": 72.8777,
+    "capacity": 30000,
+    "stock": { "food": 6200, "water": 8800, "medicine": 2900, "blankets": 3400 }
+  },
+  {
+    "id": "wh-ahmedabad",
+    "name": "Ahmedabad Gujarat Supply Base",
+    "state": "Gujarat",
+    "region": "West",
+    "lat": 23.0225,
+    "lon": 72.5714,
+    "capacity": 24000,
+    "stock": { "food": 5000, "water": 7100, "medicine": 2200, "blankets": 2900 }
+  },
+  {
+    "id": "wh-pune",
+    "name": "Pune Deccan Logistics Center",
+    "state": "Maharashtra",
+    "region": "West",
+    "lat": 18.5204,
+    "lon": 73.8567,
+    "capacity": 21000,
+    "stock": { "food": 4400, "water": 6200, "medicine": 1950, "blankets": 2600 }
+  },
+  {
+    "id": "wh-secunderabad",
+    "name": "Hyderabad Central Relief Depot",
+    "state": "Telangana",
+    "region": "South",
+    "lat": 17.4399,
+    "lon": 78.4983,
+    "capacity": 24000,
+    "stock": { "food": 4800, "water": 7000, "medicine": 1800, "blankets": 2700 }
+  },
+  {
+    "id": "wh-chennai",
+    "name": "Chennai Coastal Relief Hub",
+    "state": "Tamil Nadu",
+    "region": "South",
+    "lat": 13.0827,
+    "lon": 80.2707,
+    "capacity": 26000,
+    "stock": { "food": 5400, "water": 7900, "medicine": 2500, "blankets": 2800 }
+  },
+  {
+    "id": "wh-bengaluru",
+    "name": "Bengaluru Southern Logistics Base",
+    "state": "Karnataka",
+    "region": "South",
+    "lat": 12.9716,
+    "lon": 77.5946,
+    "capacity": 25000,
+    "stock": { "food": 5100, "water": 7300, "medicine": 2400, "blankets": 3000 }
+  },
+  {
+    "id": "wh-kochi",
+    "name": "Kochi Malabar Port Depot",
+    "state": "Kerala",
+    "region": "South",
+    "lat": 9.9312,
+    "lon": 76.2673,
+    "capacity": 20000,
+    "stock": { "food": 4100, "water": 6100, "medicine": 2050, "blankets": 2500 }
+  },
+  {
+    "id": "wh-kolkata",
+    "name": "Kolkata Eastern Command Depot",
+    "state": "West Bengal",
+    "region": "East",
+    "lat": 22.5726,
+    "lon": 88.3639,
+    "capacity": 28000,
+    "stock": { "food": 5900, "water": 8400, "medicine": 2700, "blankets": 3500 }
+  },
+  {
+    "id": "wh-bhubaneswar",
+    "name": "Bhubaneswar Cyclone Supply Hub",
+    "state": "Odisha",
+    "region": "East",
+    "lat": 20.2961,
+    "lon": 85.8245,
+    "capacity": 22000,
+    "stock": { "food": 4700, "water": 6800, "medicine": 2150, "blankets": 3000 }
+  },
+  {
+    "id": "wh-patna",
+    "name": "Patna Flood Relief Warehouse",
+    "state": "Bihar",
+    "region": "East",
+    "lat": 25.5941,
+    "lon": 85.1376,
+    "capacity": 21000,
+    "stock": { "food": 4500, "water": 6500, "medicine": 1900, "blankets": 2850 }
+  },
+  {
+    "id": "wh-guwahati",
+    "name": "Guwahati Brahmaputra Relief Hub",
+    "state": "Assam",
+    "region": "North-East",
+    "lat": 26.1445,
+    "lon": 91.7362,
+    "capacity": 23000,
+    "stock": { "food": 4900, "water": 6900, "medicine": 2250, "blankets": 3300 }
+  }
+]

@@ -1,0 +1,167 @@
+[
+  {
+    "id": "med-north-01",
+    "name": "AIIMS Delhi Trauma Response Unit",
+    "region": "North",
+    "state": "Delhi",
+    "lat": 28.5672,
+    "lon": 77.2100,
+    "specialities": ["trauma", "emergency_surgery", "triage"],
+    "staff_count": 18,
+    "status": "available"
+  },
+  {
+    "id": "med-north-02",
+    "name": "PGIMER Chandigarh Mobile Medical Team",
+    "region": "North",
+    "state": "Chandigarh",
+    "lat": 30.7649,
+    "lon": 76.7750,
+    "specialities": ["landslide_trauma", "orthopedic", "hypothermia"],
+    "staff_count": 14,
+    "status": "available"
+  },
+  {
+    "id": "med-north-03",
+    "name": "Rishikesh Himalayan Air-Med Squad",
+    "region": "North",
+    "state": "Uttarakhand",
+    "lat": 30.1290,
+    "lon": 78.2932,
+    "specialities": ["landslide_trauma", "crush_injury", "oxygen_support"],
+    "staff_count": 12,
+    "status": "available"
+  },
+  {
+    "id": "med-north-04",
+    "name": "KGMU Lucknow Flood Relief Medics",
+    "region": "North",
+    "state": "Uttar Pradesh",
+    "lat": 26.8692,
+    "lon": 80.9163,
+    "specialities": ["waterborne_disease", "pediatric", "triage"],
+    "staff_count": 15,
+    "status": "available"
+  },
+  {
+    "id": "med-west-01",
+    "name": "KEM Mumbai Rapid Response Medics",
+    "region": "West",
+    "state": "Maharashtra",
+    "lat": 19.0022,
+    "lon": 72.8417,
+    "specialities": ["flood_rescue", "trauma", "infectious_disease"],
+    "staff_count": 16,
+    "status": "available"
+  },
+  {
+    "id": "med-west-02",
+    "name": "Pune Armed Forces Medical Relief Team",
+    "region": "West",
+    "state": "Maharashtra",
+    "lat": 18.5042,
+    "lon": 73.8891,
+    "specialities": ["landslide_trauma", "emergency_surgery", "maternal_care"],
+    "staff_count": 14,
+    "status": "available"
+  },
+  {
+    "id": "med-west-03",
+    "name": "Civil Hospital Ahmedabad Cyclone Med Unit",
+    "region": "West",
+    "state": "Gujarat",
+    "lat": 23.0525,
+    "lon": 72.6025,
+    "specialities": ["cyclone_injury", "burn_care", "triage"],
+    "staff_count": 15,
+    "status": "available"
+  },
+  {
+    "id": "med-south-01",
+    "name": "Osmania Hyderabad Emergency Medics",
+    "region": "South",
+    "state": "Telangana",
+    "lat": 17.3753,
+    "lon": 78.4810,
+    "specialities": ["trauma", "flood_rescue", "cardiac_emergency"],
+    "staff_count": 16,
+    "status": "available"
+  },
+  {
+    "id": "med-south-02",
+    "name": "Rajiv Gandhi Chennai Coastal Med Squad",
+    "region": "South",
+    "state": "Tamil Nadu",
+    "lat": 13.0815,
+    "lon": 80.2762,
+    "specialities": ["flood_rescue", "waterborne_disease", "pediatric"],
+    "staff_count": 15,
+    "status": "available"
+  },
+  {
+    "id": "med-south-03",
+    "name": "NIMHANS Bengaluru Disaster Trauma Team",
+    "region": "South",
+    "state": "Karnataka",
+    "lat": 12.9432,
+    "lon": 77.5968,
+    "specialities": ["trauma", "neuro_emergency", "triage"],
+    "staff_count": 14,
+    "status": "available"
+  },
+  {
+    "id": "med-south-04",
+    "name": "Ernakulam Kochi Flood Medical Brigade",
+    "region": "South",
+    "state": "Kerala",
+    "lat": 9.9671,
+    "lon": 76.2869,
+    "specialities": ["flood_rescue", "leptospirosis", "maternal_care"],
+    "staff_count": 14,
+    "status": "available"
+  },
+  {
+    "id": "med-east-01",
+    "name": "SSKM Kolkata Eastern Disaster Medics",
+    "region": "East",
+    "state": "West Bengal",
+    "lat": 22.5396,
+    "lon": 88.3422,
+    "specialities": ["cyclone_injury", "flood_rescue", "cholera_control"],
+    "staff_count": 16,
+    "status": "available"
+  },
+  {
+    "id": "med-east-02",
+    "name": "AIIMS Bhubaneswar Cyclone Med Team",
+    "region": "East",
+    "state": "Odisha",
+    "lat": 20.2317,
+    "lon": 85.7753,
+    "specialities": ["cyclone_injury", "trauma", "emergency_surgery"],
+    "staff_count": 15,
+    "status": "available"
+  },
+  {
+    "id": "med-east-03",
+    "name": "PMCH Patna Kosi Flood Medical Unit",
+    "region": "East",
+    "state": "Bihar",
+    "lat": 25.6209,
+    "lon": 85.1589,
+    "specialities": ["flood_rescue", "waterborne_disease", "pediatric"],
+    "staff_count": 14,
+    "status": "available"
+  },
+  {
+    "id": "med-ne-01",
+    "name": "GMCH Guwahati Brahmaputra Med Response",
+    "region": "North-East",
+    "state": "Assam",
+    "lat": 26.1544,
+    "lon": 91.7712,
+    "specialities": ["flood_rescue", "landslide_trauma", "maternal_care"],
+    "staff_count": 16,
+    "status": "available"
+  }
+]

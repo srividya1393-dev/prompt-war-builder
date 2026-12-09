@@ -1,0 +1,202 @@
+[
+  {
+    "id": "camp-assam-kaziranga",
+    "name": "Kaziranga Flood Relief Camp",
+    "state": "Assam",
+    "region": "North-East",
+    "lat": 26.5775,
+    "lon": 93.1711,
+    "population": 2200,
+    "urgency": "high"
+  },
+  {
+    "id": "camp-assam-dhemaji",
+    "name": "Dhemaji Brahmaputra Camp",
+    "state": "Assam",
+    "region": "North-East",
+    "lat": 27.4820,
+    "lon": 94.5580,
+    "population": 1650,
+    "urgency": "high"
+  },
+  {
+    "id": "camp-sikkim-rangpo",
+    "name": "Rangpo Teesta Flash Flood Camp",
+    "state": "Sikkim",
+    "region": "North-East",
+    "lat": 27.1726,
+    "lon": 88.5326,
+    "population": 920,
+    "urgency": "medium"
+  },
+  {
+    "id": "camp-kerala-wayanad",
+    "name": "Wayanad Landslide Relief Camp",
+    "state": "Kerala",
+    "region": "South",
+    "lat": 11.6854,
+    "lon": 76.1320,
+    "population": 1750,
+    "urgency": "high"
+  },
+  {
+    "id": "camp-kerala-alappuzha",
+    "name": "Alappuzha Backwater Flood Camp",
+    "state": "Kerala",
+    "region": "South",
+    "lat": 9.4981,
+    "lon": 76.3388,
+    "population": 1900,
+    "urgency": "high"
+  },
+  {
+    "id": "camp-chennai-velachery",
+    "name": "Velachery Coastal Flood Camp",
+    "state": "Tamil Nadu",
+    "region": "South",
+    "lat": 12.9815,
+    "lon": 80.2180,
+    "population": 2400,
+    "urgency": "high"
+  },
+  {
+    "id": "camp-musi",
+    "name": "Musi Riverbank Relief Camp",
+    "state": "Telangana",
+    "region": "South",
+    "lat": 17.3616,
+    "lon": 78.4747,
+    "population": 1450,
+    "urgency": "high"
+  },
+  {
+    "id": "camp-rajendranagar",
+    "name": "Rajendranagar Flood Shelter",
+    "state": "Telangana",
+    "region": "South",
+    "lat": 17.3197,
+    "lon": 78.4017,
+    "population": 980,
+    "urgency": "medium"
+  },
+  {
+    "id": "camp-odisha-puri",
+    "name": "Puri Cyclone Coastal Camp",
+    "state": "Odisha",
+    "region": "East",
+    "lat": 19.8135,
+    "lon": 85.8312,
+    "population": 2600,
+    "urgency": "high"
+  },
+  {
+    "id": "camp-odisha-balasore",
+    "name": "Balasore Storm Surge Shelter",
+    "state": "Odisha",
+    "region": "East",
+    "lat": 21.4934,
+    "lon": 86.9135,
+    "population": 1540,
+    "urgency": "medium"
+  },
+  {
+    "id": "camp-bihar-darbhanga",
+    "name": "Darbhanga Kosi Flood Camp",
+    "state": "Bihar",
+    "region": "East",
+    "lat": 26.1542,
+    "lon": 85.8918,
+    "population": 2800,
+    "urgency": "high"
+  },
+  {
+    "id": "camp-wb-sundarbans",
+    "name": "Sundarbans Cyclone Shelter",
+    "state": "West Bengal",
+    "region": "East",
+    "lat": 22.1650,
+    "lon": 88.8120,
+    "population": 1980,
+    "urgency": "high"
+  },
+  {
+    "id": "camp-uttarakhand-joshimath",
+    "name": "Joshimath Landslide Relief Camp",
+    "state": "Uttarakhand",
+    "region": "North",
+    "lat": 30.5506,
+    "lon": 79.5660,
+    "population": 1150,
+    "urgency": "high"
+  },
+  {
+    "id": "camp-hp-mandi",
+    "name": "Mandi Cloudburst Shelter",
+    "state": "Himachal Pradesh",
+    "region": "North",
+    "lat": 31.7088,
+    "lon": 76.9320,
+    "population": 1020,
+    "urgency": "medium"
+  },
+  {
+    "id": "camp-jk-srinagar",
+    "name": "Srinagar Jhelum Flood Camp",
+    "state": "Jammu & Kashmir",
+    "region": "North",
+    "lat": 34.0837,
+    "lon": 74.7973,
+    "population": 1680,
+    "urgency": "high"
+  },
+  {
+    "id": "camp-up-gorakhpur",
+    "name": "Gorakhpur Rapti Flood Camp",
+    "state": "Uttar Pradesh",
+    "region": "North",
+    "lat": 26.7606,
+    "lon": 83.3732,
+    "population": 2100,
+    "urgency": "medium"
+  },
+  {
+    "id": "camp-delhi-yamuna",
+    "name": "Yamuna Floodplain Relief Camp",
+    "state": "Delhi",
+    "region": "North",
+    "lat": 28.6692,
+    "lon": 77.2510,
+    "population": 1850,
+    "urgency": "medium"
+  },
+  {
+    "id": "camp-mumbai-kurla",
+    "name": "Kurla Mithi River Rain Camp",
+    "state": "Maharashtra",
+    "region": "West",
+    "lat": 19.0726,
+    "lon": 72.8845,
+    "population": 2300,
+    "urgency": "high"
+  },
+  {
+    "id": "camp-maharashtra-raigad",
+    "name": "Raigad Coastal Landslide Camp",
+    "state": "Maharashtra",
+    "region": "West",
+    "lat": 18.2376,
+    "lon": 73.4439,
+    "population": 1340,
+    "urgency": "medium"
+  },
+  {
+    "id": "camp-gujarat-porbandar",
+    "name": "Porbandar Cyclone Coast Camp",
+    "state": "Gujarat",
+    "region": "West",
+    "lat": 21.6417,
+    "lon": 69.6293,
+    "population": 1620,
+    "urgency": "high"
+  }
+]

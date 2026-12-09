@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Disaster Relief Swarm — Autonomous Multi-Agent Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="topbar glass-panel" role="banner">
+    <div class="brand-cluster">
+      <div class="brand-emblem" aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="32" height="32" focusable="false">
+          <circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3" />
+          <circle cx="18" cy="18" r="5" fill="currentColor" />
+          <circle cx="18" cy="6" r="2.5" fill="#fbbf24" />
+          <circle cx="29" cy="24" r="2.5" fill="#22d3ee" />
+          <circle cx="7" cy="24" r="2.5" fill="#22d3ee" />
+        </svg>
+      </div>
+      <div>
+        <h1>Disaster Relief Swarm</h1>
+        <p class="subtitle">Pan-India Multi-Agent Emergency Supply &amp; Routing Command</p>
+      </div>
+    </div>
+
+    <div class="kpi-strip" role="region" aria-label="Live operational metrics">
+      <article class="kpi-card stagger-card" style="--stagger: 0;">
+        <span class="kpi-label">Active Orders</span>
+        <span id="stat-active-orders" class="kpi-value skeleton-text" aria-live="polite">0</span>
+      </article>
+      <article class="kpi-card stagger-card" style="--stagger: 1;">
+        <span class="kpi-label">Supplies Delivered</span>
+        <span id="stat-delivered-units" class="kpi-value skeleton-text" aria-live="polite">0</span>
+      </article>
+      <article class="kpi-card stagger-card" style="--stagger: 2;">
+        <span class="kpi-label">Vehicles Free</span>
+        <span id="stat-vehicles-free" class="kpi-value skeleton-text" aria-live="polite">0</span>
+      </article>
+      <article class="kpi-card stagger-card" style="--stagger: 3;">
+        <span class="kpi-label">Danger Zones</span>
+        <span id="stat-danger-zones" class="kpi-value kpi-amber skeleton-text" aria-live="polite">0</span>
+      </article>
+    </div>
+
+    <nav class="header-actions" aria-label="Primary actions">
+      <div id="connection-status" class="status-pill status-connecting" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="connection-text">Connecting Stream</span>
+      </div>
+      <button id="refresh-weather-btn" type="button" class="btn btn-secondary">
+        <span aria-hidden="true">&#x21BB;</span> Scan Weather
+      </button>
+      <div class="sim-control-group">
+        <label for="disaster-type-select" class="sr-only">Disaster situation type</label>
+        <select id="disaster-type-select" class="compact-select" aria-label="Disaster situation type">
+          <option value="">Random hazard</option><option value="flood">Flood</option><option value="storm">Cyclone / storm</option><option value="heavy_rain">Heavy rain</option>
+        </select>
+        <label for="disaster-region-select" class="sr-only">Disaster Simulation Region</label>
+        <select id="disaster-region-select" class="compact-select" aria-label="Disaster simulation region">
+          <option value="">Random India Scenario</option>
+          <option value="North">North India</option>
+          <option value="South">South India</option>
+          <option value="East">East India</option>
+          <option value="West">West India</option>
+          <option value="North-East">North-East India</option>
+        </select>
+        <label for="disaster-village-select" class="sr-only">Specific village for disaster simulation</label>
+        <select id="disaster-village-select" class="compact-select" aria-label="Specific village for disaster simulation"><option value="">No village selected</option></select>
+        <button id="simulate-disaster-btn" type="button" class="btn btn-danger">
+          <span aria-hidden="true">&#x26A0;</span> Simulate Disaster
+        </button>
+        <button id="emergency-activate-btn" type="button" class="btn btn-danger">ACTIVATE EMERGENCY MODE</button>
+        <button id="emergency-deactivate-btn" type="button" class="btn btn-secondary" hidden>Deactivate</button>
+      </div>
+    </nav>
+  </header>
+
+  <div id="emergency-status-bar" class="emergency-status-bar" role="status" hidden>⚠ EMERGENCY MODE ACTIVE — new requests are URGENT or above</div>
+  <section id="village-situation-card" class="village-situation-card panel glass-panel" aria-labelledby="village-situation-heading" hidden>
+    <h2 id="village-situation-heading">Village Situation Assessment <span class="simulated-data-label">SIMULATED DATA</span></h2>
+    <div id="village-situation-content"></div>
+  </section>
+  <section class="medical-alerts panel glass-panel" aria-labelledby="medical-alerts-heading">
+    <div class="panel-header"><h2 id="medical-alerts-heading">Medical Alerts</h2><button id="sound-toggle" type="button" class="btn btn-secondary" aria-pressed="false">🔇 Sound Off</button></div>
+    <div id="critical-alert-banner" class="critical-alert-banner" role="alert" aria-live="assertive" hidden></div>
+    <div id="medical-alert-list" aria-live="polite">No active medical alerts.</div>
+  </section>
+
+  <main id="main-content" class="dashboard-grid" tabindex="-1">
+    <!-- LEFT COLUMN: AGENT SWARM NETWORK -->
+    <aside class="panel glass-panel stagger-card col-left" style="--stagger: 1;" aria-labelledby="swarm-heading">
+      <div class="panel-header">
+        <h2 id="swarm-heading">Agent Swarm Mesh</h2>
+        <span id="gemini-badge" class="tech-badge">ADK + Gemini</span>
+      </div>
+
+      <div class="swarm-graph-wrap">
+        <svg
+          id="swarm-svg"
+          viewBox="0 0 360 300"
+          role="img"
+          aria-labelledby="swarm-svg-title swarm-svg-desc"
+          class="swarm-svg"
+        >
+          <title id="swarm-svg-title">Six-Agent Collaboration Network</title>
+          <desc id="swarm-svg-desc">
+            Interactive network showing CommanderAgent in the center connected to WeatherAgent,
+            InventoryAgent, FleetAgent, RouteAgent, and DispatchAgent.
+          </desc>
+          <defs>
+            <filter id="neon-glow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="3.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <g id="swarm-edges"></g>
+          <g id="swarm-pulses"></g>
+          <g id="swarm-nodes"></g>
+        </svg>
+      </div>
+
+      <ul id="agent-roster" class="agent-roster" aria-label="Agent operational states"></ul>
+    </aside>
+
+    <!-- CENTER COLUMN: LIVE MAP & WEATHER RADAR -->
+    <section class="panel glass-panel stagger-card col-center" style="--stagger: 2;" aria-labelledby="map-heading">
+      <div class="panel-header">
+        <div>
+          <h2 id="map-heading">Pan-India Operations Map</h2>
+          <p id="map-provider-label" class="panel-meta">Initializing map layer...</p>
+        </div>
+        <div class="map-toolbar">
+          <div class="region-filter-group" role="group" aria-label="Filter map by Indian region">
+            <button type="button" class="region-btn active" data-region="All" aria-pressed="true">All</button>
+            <button type="button" class="region-btn" data-region="North" aria-pressed="false">North</button>
+            <button type="button" class="region-btn" data-region="South" aria-pressed="false">South</button>
+            <button type="button" class="region-btn" data-region="East" aria-pressed="false">East</button>
+            <button type="button" class="region-btn" data-region="West" aria-pressed="false">West</button>
+            <button type="button" class="region-btn" data-region="North-East" aria-pressed="false">North-East</button>
+          </div>
+          <button id="fit-india-btn" type="button" class="btn btn-secondary btn-sm">Fit to India</button>
+        </div>
+      </div>
+      <div class="map-legend-bar">
+        <div class="map-legend" aria-label="Map symbol legend">
+          <span class="legend-item"><span class="legend-symbol sym-wh" aria-hidden="true">&#9632;</span> Warehouse (15)</span>
+          <span class="legend-item"><span class="legend-symbol sym-camp" aria-hidden="true">&#9650;</span> Relief Camp (20)</span>
+          <span class="legend-item"><span class="legend-symbol sym-veh" aria-hidden="true">&#9679;</span> Vehicle (24)</span>
+          <span class="legend-item"><span class="legend-symbol sym-dz" aria-hidden="true">&#9678;</span> Danger Zone</span>
+        </div>
+        <span id="map-zoom-hint" class="panel-meta">Zoom in or pick a region to expand clustered markers &amp; state labels</span>
+      </div>
+
+      <div class="map-stage">
+        <div id="map-canvas" class="map-canvas" role="region" aria-label="Interactive relief operations map"></div>
+        <svg id="map-fx-overlay" class="map-fx-overlay" aria-hidden="true"></svg>
+
+        <!-- Weather Radar Widget -->
+        <section id="weather-widget" class="weather-widget glass-subpanel" aria-labelledby="weather-heading">
+          <div class="weather-widget-head">
+            <h3 id="weather-heading">Weather Radar</h3>
+            <span id="weather-cache-badge" class="mini-pill">Open-Meteo 10m</span>
+          </div>
+          <div class="radar-row">
+            <div id="radar-scope" class="radar-scope is-loading" aria-hidden="true">
+              <div class="radar-ring r1"></div>
+              <div class="radar-ring r2"></div>
+              <div class="radar-sweep"></div>
+              <div class="radar-core"></div>
+            </div>
+            <div class="radar-stats">
+              <p id="weather-summary-text" class="weather-summary">Scanning regional cells...</p>
+              <p id="weather-danger-list" class="weather-sub">Checking flood &amp; storm thresholds</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Route Justification Banner -->
+        <section id="route-banner" class="route-banner glass-subpanel" aria-labelledby="route-heading" aria-live="polite">
+          <h3 id="route-heading">Latest Route Decision</h3>
+          <p id="route-explanation-text">Submit a relief request or simulate a disaster to view AI route comparison.</p>
+        </section>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: LIVE AGENT LOG & NEW RELIEF REQUEST FORM -->
+    <aside class="col-right" aria-label="Communications and dispatch request">
+      <section class="panel glass-panel stagger-card log-panel" style="--stagger: 3;" aria-labelledby="log-heading">
+        <div class="panel-header">
+          <h2 id="log-heading">Live Agent Bus Log</h2>
+          <span class="mini-pill">SSE Stream</span>
+        </div>
+        <div
+          id="agent-log"
+          class="agent-log"
+          role="log"
+          aria-live="polite"
+          aria-relevant="additions"
+          tabindex="0"
+          aria-label="Live swarm agent messages"
+        >
+          <div class="skeleton-block"></div>
+          <div class="skeleton-block"></div>
+          <div class="skeleton-block"></div>
+        </div>
+      </section>
+
+      <section class="panel glass-panel stagger-card form-panel" style="--stagger: 4;" aria-labelledby="request-form-heading">
+        <div class="panel-header">
+          <h2 id="request-form-heading">New Relief Request</h2>
+          <span class="mini-pill">Validated</span>
+        </div>
+
+        <form id="relief-form" novalidate>
+          <div class="form-row">
+            <label for="camp-select">Target Relief Camp <span aria-hidden="true">*</span></label>
+            <select id="camp-select" name="camp" required aria-describedby="camp-error">
+              <option value="">Select a relief camp...</option>
+            </select>
+            <p id="camp-error" class="field-error" role="alert"></p>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label for="qty-food">Food Packs (1-10000)</label>
+              <input id="qty-food" name="food" type="number" min="0" max="10000" value="250" aria-describedby="items-error" />
+            </div>
+            <div class="form-row">
+              <label for="qty-water">Water Liters (1-10000)</label>
+              <input id="qty-water" name="water" type="number" min="0" max="10000" value="400" aria-describedby="items-error" />
+            </div>
+            <div class="form-row">
+              <label for="qty-medicine">Medicine Kits (1-10000)</label>
+              <input id="qty-medicine" name="medicine" type="number" min="0" max="10000" value="100" aria-describedby="items-error" />
+            </div>
+            <div class="form-row">
+              <label for="qty-blankets">Blankets (1-10000)</label>
+              <input id="qty-blankets" name="blankets" type="number" min="0" max="10000" value="150" aria-describedby="items-error" />
+            </div>
+          </div>
+          <p id="items-error" class="field-error" role="alert"></p>
+
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label for="priority-select">Priority Level</label>
+              <select id="priority-select" name="priority" aria-describedby="priority-error">
+                <option value="critical">CRITICAL</option>
+                <option value="high" selected>HIGH</option>
+                <option value="medium">MEDIUM</option>
+                <option value="low">LOW</option>
+              </select>
+              <p id="priority-error" class="field-error" role="alert"></p>
+            </div>
+
+            <div class="form-row">
+              <label for="notes-input">Field Notes (optional)</label>
+              <input
+                id="notes-input"
+                name="notes"
+                type="text"
+                maxlength="240"
+                placeholder="e.g. Bridge submerged near camp"
+                aria-describedby="notes-error"
+              />
+              <p id="notes-error" class="field-error" role="alert"></p>
+            </div>
+          </div>
+
+          <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+
+          <button id="submit-request-btn" type="submit" class="btn btn-primary btn-full">
+            <span aria-hidden="true">&#9889;</span> Dispatch Swarm Order
+          </button>
+        </form>
+      </section>
+    </aside>
+
+    <!-- BOTTOM FULL WIDTH: ORDERS TIMELINE TABLE -->
+    <section class="panel glass-panel stagger-card col-full" style="--stagger: 5;" aria-labelledby="orders-heading">
+      <div class="panel-header">
+        <h2 id="orders-heading">Active Relief Orders &amp; Delivery Timeline</h2>
+        <span id="orders-count-pill" class="mini-pill">0 orders</span>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table" aria-live="polite">
+          <caption>Live relief orders showing allocated warehouses, assigned vehicle, route safety, and 4-stage delivery progress.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Order ID</th>
+              <th scope="col">Relief Camp</th>
+              <th scope="col">Supplies</th>
+              <th scope="col">Depot &amp; Vehicle</th>
+              <th scope="col">Chosen Route</th>
+              <th scope="col">Status &amp; Timeline</th>
+            </tr>
+          </thead>
+          <tbody id="orders-tbody">
+            <tr>
+              <td colspan="6" class="empty-cell">No relief orders dispatched yet. Use "New Relief Request" or "Simulate Disaster".</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel glass-panel col-full" aria-labelledby="vehicle-assignment-heading">
+      <div class="panel-header"><h2 id="vehicle-assignment-heading">Vehicle Assignment</h2><button id="refresh-assignments-btn" type="button" class="btn btn-secondary btn-sm">Refresh assignments</button></div>
+      <div class="table-scroll">
+        <table class="data-table"><caption>All vehicles with simulated live assignment state.</caption><thead><tr><th scope="col">ID</th><th scope="col">Type</th><th scope="col">Region / State</th><th scope="col">Status</th><th scope="col">Capacity</th><th scope="col">Current order</th></tr></thead><tbody id="assignment-vehicles-body"></tbody></table>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table"><caption>Orders that can still be assigned or changed before transit.</caption><thead><tr><th scope="col">Order</th><th scope="col">Destination</th><th scope="col">Suggested vehicle</th><th scope="col">Actions</th></tr></thead><tbody id="assignment-orders-body"><tr><td class="empty-cell" colspan="4">No orders available for assignment.</td></tr></tbody></table>
+      </div>
+      <div id="assignment-status" class="form-status" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- ACCESSIBLE TEXT ALTERNATIVE TO THE MAP -->
+    <section class="panel glass-panel stagger-card col-full" style="--stagger: 6;" aria-labelledby="accessible-map-heading">
+      <div class="panel-header">
+        <div>
+          <h2 id="accessible-map-heading">Accessible Tactical Text Directory (Map Alternative)</h2>
+          <p class="panel-meta">Complete keyboard-navigable table of vehicles, relief camps, warehouses, and weather danger zones.</p>
+        </div>
+        <div class="tab-group" role="tablist" aria-label="Tactical entity categories">
+          <button type="button" role="tab" aria-selected="true" class="tab-btn active" data-tab="vehicles">Vehicles</button>
+          <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="camps">Camps</button>
+          <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="warehouses">Warehouses</button>
+          <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="dangers">Danger Zones</button>
+          <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="villages">Villages</button>
+          <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="medical-teams">Medical Teams</button>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table id="tactical-table" class="data-table">
+          <caption id="tactical-caption">Fleet vehicles with live coordinates, capacity, and operational status.</caption>
+          <thead id="tactical-thead"></thead>
+          <tbody id="tactical-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="priority-queue-panel" class="panel glass-panel col-full" aria-labelledby="priority-queue-heading" hidden>
+      <div class="panel-header"><h2 id="priority-queue-heading">Priority Queue</h2></div>
+      <div id="priority-queue-content" aria-live="polite">No open emergency requests.</div>
+    </section>
+  </main>
+
+  <footer class="footer glass-panel" role="contentinfo">
+    <p>Disaster Relief Swarm &bull; Powered by FastAPI, Google ADK, Gemini, Firestore, Open-Meteo &amp; Cloud Run</p>
+    <p class="simulated-data-label">SIMULATED DATA: villages, populations, and medical teams</p>
+    <p id="backend-meta">Initializing telemetry...</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
